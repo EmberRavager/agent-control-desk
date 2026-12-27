@@ -1,25 +1,31 @@
 # Agent Control Desk
 
-**One conversation. All your agents.** Assign work to Codex, Claude Code, OpenCode and Pi on your machine. Follow each session, handle requests and review results in one place.
+**Step away from several coding sessions. Come back to the decisions that need you.**
+
+Codex is checking backend tests. Claude Code is reviewing frontend setup instructions. After a meeting, you want to know which task is still running, which one needs your input, and where to find the results.
+
+Agent Control Desk (ACD) keeps work from Codex, Claude Code, OpenCode and Pi together on your machine. Each task retains its project folder, agent, conversation and results, so you can pick up a specific thread without searching through terminals.
 
 [简体中文使用指南](README.zh-CN.md) · [Download for Apple Silicon](https://github.com/EmberRavager/agent-control-desk/releases/download/v0.1.10/Agent-Control-Desk-0.1.10-mac-arm64.dmg) · [Releases](https://github.com/EmberRavager/agent-control-desk/releases) · [Build from source](#run-from-source)
 
-用一个对话分派任务，分别跟进每个 Agent 的进度、待确认问题和交付结果。[查看中文上手示例](README.zh-CN.md#同时跟进两个项目)
+让几个编程 Agent 同时干活，回来就能看到谁在等你、哪些结果需要检查。[查看中文上手示例](README.zh-CN.md#同时跟进两个项目)
 
 > **v0.1.10 is a test release for Apple Silicon Macs.** The desktop app is ad-hoc signed and has not been notarized by Apple. Native Windows builds and runtime behavior still need verification.
 
 ## Try two projects side by side
 
-Suppose Codex is checking backend tests and Claude Code is reviewing frontend setup instructions. You want to add a requirement to the first task without interrupting the second one.
+Choose two disposable project folders that do not overlap. Delegate one task in each, then return to the first.
 
 | In the control conversation | What to look for |
 | --- | --- |
-| Pick the backend folder and Codex. Ask it to identify missing failure cases without changing any files. | A task with its own working directory, agent, session and progress. |
-| Pick a separate frontend folder and Claude Code. Ask it to compare the README with the start scripts. | The two tasks can run in parallel when their directories do not overlap. |
-| Select the first task and add “Also check retry behavior after a timeout.” | The follow-up goes to the original Codex session. |
-| Check the inbox and task details. | See which task needs input, what it delivered and what still needs review. |
+| Choose the backend folder and Codex. Ask it to identify missing failure cases in the tests without editing files. | The task keeps its goal, working directory and agent when you switch projects. |
+| Choose the frontend folder and Claude Code. Ask it to compare the README with the start scripts. | The two tasks can run in parallel with separate histories and results. |
+| Select the first task and add “Also check retry behavior after a timeout. Keep the review read-only.” | The follow-up reaches the original Codex session. The frontend task keeps its original instructions. |
+| Open the inbox and task details. | Handle requests for input or approval, then compare each result with its original brief. |
 
-**Tasks sharing a directory or a parent and child directory wait for each other.** Observed native Codex activity also counts toward directory occupancy. ACD does not create Git worktrees, merge edits or roll back changes.
+Now try both tasks in the same folder. The second waits so that two agents do not work in the same directory at once. A parent folder and its child also count as overlapping. ACD accounts for native Codex activity it has observed. It does not create Git worktrees, merge edits or roll back changes.
+
+For a closer look at the design, follow [how a message finds the right task](docs/routing.md) and [how ACD checks a delivery](docs/completion-reports.md). When an agent says “done,” you still need to know which task it means, where the work is and what remains unverified.
 
 ## Install and get started
 
